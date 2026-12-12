@@ -1,3 +1,4 @@
+
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
@@ -19,5 +20,13 @@ app.use(
 
 app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());
+
+// Health check API
+app.get("/api/health", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "API is running",
+  });
+});
 
 export default app;
