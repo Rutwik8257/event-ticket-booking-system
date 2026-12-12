@@ -292,7 +292,8 @@ GitHub Actions is configured to install dependencies, run automated tests, perfo
 
 ### Login
 
-![Login](docs/screenshots/login.png)
+<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/f517d21d-dad3-4c94-adf4-9af15e655dbb" />
+
 
 ### Registration
 
