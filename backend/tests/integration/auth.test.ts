@@ -543,4 +543,28 @@ it("should clear the authentication cookie and log out the user", async () => {
 
     expect(response.status).toBe(200);
   });
+
+  it("should clear an expired authentication cookie", async () => {
+    const expiredToken = jwt.sign(
+      {},
+      process.env.JWT_SECRET!,
+      {
+        subject: "507f1f77bcf86cd799439011",
+        algorithm: "HS256",
+        expiresIn: -60,
+      }
+    );
+
+    const response = await request(app)
+      .post("/api/auth/logout")
+      .set("Cookie", `access_token=${expiredToken}`);
+
+    expect(response.status).toBe(200);
+
+    expect(response.headers["set-cookie"]).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("access_token=;"),
+      ])
+    );
+  });
 });
