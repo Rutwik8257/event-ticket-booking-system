@@ -1,13 +1,18 @@
+
 import app from "./app";
 import {
-    connectDatabase,
-    disconnectDatabase,
+  connectDatabase,
+  disconnectDatabase,
 } from "./config/database";
 import { env } from "./config/env";
+import { User } from "./models/user.model";
 
 const startServer = async (): Promise<void> => {
   try {
     await connectDatabase();
+
+    // Initialize MongoDB indexes before accepting requests
+    await User.init();
 
     const server = app.listen(env.PORT, () => {
       console.log(`Server running on port ${env.PORT}`);

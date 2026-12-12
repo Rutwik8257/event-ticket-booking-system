@@ -13,6 +13,7 @@ import app from "../../src/app";
 import { env } from "../../src/config/env";
 import { authenticate } from "../../src/middleware/auth.middleware";
 import { errorHandler } from "../../src/middleware/error.middleware";
+import { createAuthRateLimiter } from "../../src/middleware/rateLimit.middleware";
 import { User } from "../../src/models/user.model";
 
 const credentials = {
@@ -214,5 +215,32 @@ describe("Role-based access control", () => {
       .set("Cookie", cookie);
 
     expect(response.status).toBe(403);
+  });
+});
+describe("Authentication rate limiting", () => {
+  it("should reject requests exceeding the configured limit", async () => {
+    const testApp = express();
+
+    testApp.post(
+      "/login",
+      createAuthRateLimiter(3),
+      (_req, res) => {
+        res.status(401).json({
+          success: false,
+        });
+      }
+    );
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const response = await request(testApp).post("/login");
+
+      expect(response.status).toBe(401);
+    }
+
+    const response = await request(testApp).post("/login");
+
+    expect(response.status).toBe(429);
+    expect(response.body.code).toBe("RATE_LIMIT_EXCEEDED");
+    expect(response.headers["retry-after"]).toBeDefined();
   });
 });

@@ -476,52 +476,66 @@ describe("GET /api/auth/me", () => {
 });
 
 describe("POST /api/auth/logout", () => {
-  it("should clear the authentication cookie and log out the user", async () => {
-    const agent = request.agent(app);
+  
+it("should clear the authentication cookie and log out the user", async () => {
+  const agent = request.agent(app);
 
-    const credentials = {
-      email: "logout@example.com",
-      password: "SecurePass123!",
-    };
+  const credentials = {
+    email: "logout@example.com",
+    password: "SecurePass123!",
+  };
 
-    await User.create({
-      name: "Logout User",
-      email: credentials.email,
-      passwordHash: await bcrypt.hash(credentials.password, 12),
-      role: "user",
-    });
-
-    const loginResponse = await agent
-      .post("/api/auth/login")
-      .send(credentials);
-
-    expect(loginResponse.status).toBe(200);
-
-    const response = await agent.post("/api/auth/logout");
-
-    expect(response.status).toBe(200);
-    expect(response.body.message).toBe("Logout successful");
-
-    const cookies = response.headers["set-cookie"];
-
-const cookieArray = cookies
-  ? Array.isArray(cookies)
-    ? cookies
-    : [cookies]
-  : undefined;
-
-expect(cookieArray).toBeDefined();
-
-expect(
-  cookieArray?.some((cookie) =>
-    cookie.startsWith("access_token=;")
-  )
-).toBe(true);
-
-    const protectedResponse = await agent.get("/api/auth/me");
-
-    expect(protectedResponse.status).toBe(401);
+  await User.create({
+    name: "Logout User",
+    email: credentials.email,
+    passwordHash: await bcrypt.hash(credentials.password, 12),
+    role: "user",
   });
+
+  const loginResponse = await agent
+    .post("/api/auth/login")
+    .send(credentials);
+
+  expect(loginResponse.status).toBe(200);
+
+  // Obtain CSRF token before logout
+  const csrfResponse = await agent.get(
+    "/api/auth/csrf-token"
+  );
+
+  expect(csrfResponse.status).toBe(200);
+
+  const csrfToken = csrfResponse.body.data.csrfToken;
+
+  // Logout with CSRF protection
+  const response = await agent
+    .post("/api/auth/logout")
+    .set("X-CSRF-Token", csrfToken);
+
+  expect(response.status).toBe(200);
+  expect(response.body.message).toBe("Logout successful");
+
+  const cookies = response.headers["set-cookie"];
+
+  const cookieArray = cookies
+    ? Array.isArray(cookies)
+      ? cookies
+      : [cookies]
+    : undefined;
+
+  expect(cookieArray).toBeDefined();
+
+  expect(
+    cookieArray?.some((cookie) =>
+      cookie.startsWith("access_token=;")
+    )
+  ).toBe(true);
+
+  const protectedResponse = await agent.get("/api/auth/me");
+
+  expect(protectedResponse.status).toBe(401);
+});
+
 
   it("should allow logout without an active session", async () => {
     const response = await request(app)

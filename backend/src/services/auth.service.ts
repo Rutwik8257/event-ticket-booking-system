@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import { User } from "../models/user.model";
 import { ApiError } from "../utils/apiError";
 import { generateToken } from "../utils/jwt";
+import { toPublicUser } from "../utils/user";
 import type {
     LoginInput,
     RegisterInput,
@@ -24,12 +25,7 @@ export const registerUser = async (input: RegisterInput) => {
       role: "user",
     });
 
-    return {
-      id: user._id.toString(),
-      name: user.name,
-      email: user.email,
-      role: user.role,
-    };
+    return toPublicUser(user);
   } catch (error) {
     if (
       error instanceof mongoose.mongo.MongoServerError &&
@@ -75,12 +71,7 @@ export const loginUser = async (input: LoginInput) => {
   const token = generateToken(user._id.toString());
 
   return {
-    token,
-    user: {
-      id: user._id.toString(),
-      name: user.name,
-      email: user.email,
-      role: user.role,
-    },
-  };
+  token,
+  user: toPublicUser(user),
+};
 };

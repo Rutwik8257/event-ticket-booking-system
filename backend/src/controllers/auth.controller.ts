@@ -1,4 +1,3 @@
-
 import type {
     NextFunction,
     Request,
@@ -10,6 +9,7 @@ import {
     AUTH_COOKIE_NAME,
     authCookieOptions,
 } from "../utils/cookie";
+import { generateCsrfToken } from "../utils/csrf";
 import {
     loginSchema,
     registerSchema,
@@ -112,5 +112,34 @@ export const logout = (
   res.status(200).json({
     success: true,
     message: "Logout successful",
+  });
+};
+export const getCsrfToken = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): void => {
+  const sessionToken = req.cookies?.[AUTH_COOKIE_NAME];
+
+  if (typeof sessionToken !== "string") {
+    next(
+      new ApiError(
+        401,
+        "UNAUTHENTICATED",
+        "Authentication required"
+      )
+    );
+
+    return;
+  }
+
+  res.set("Cache-Control", "no-store");
+
+  res.status(200).json({
+    success: true,
+    message: "CSRF token generated successfully",
+    data: {
+      csrfToken: generateCsrfToken(sessionToken),
+    },
   });
 };

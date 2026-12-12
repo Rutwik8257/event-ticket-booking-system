@@ -4,8 +4,8 @@ import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env";
 import { errorHandler } from "./middleware/error.middleware";
+import { verifyOrigin } from "./middleware/origin.middleware";
 import authRoutes from "./routes/auth.routes";
-
 const app = express();
 
 app.disable("x-powered-by");
@@ -22,15 +22,18 @@ app.use(
 app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());
 
-// Health check API
+app.use(verifyOrigin);
+
 app.get("/api/health", (_req, res) => {
   res.status(200).json({
     success: true,
     message: "API is running",
   });
 });
+
 app.use("/api/auth", authRoutes);
 
 app.use(errorHandler);
+
 
 export default app;
