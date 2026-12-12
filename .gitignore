@@ -30,6 +30,7 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+backend/test-meta.js
 
 # Local database files
 *.db

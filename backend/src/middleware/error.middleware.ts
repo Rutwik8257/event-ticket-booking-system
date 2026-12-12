@@ -22,6 +22,11 @@ export const errorHandler: ErrorRequestHandler = (
     return;
   }
 
+  // Temporary debugging for the test environment
+  if (process.env.NODE_ENV === "test") {
+    console.error("Unexpected API error:", error);
+  }
+
   res.status(500).json({
     success: false,
     message: "An unexpected error occurred",
