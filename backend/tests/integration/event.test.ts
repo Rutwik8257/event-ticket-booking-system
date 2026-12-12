@@ -3,12 +3,27 @@ import mongoose from "mongoose";
 import request from "supertest";
 
 import {
+    beforeAll,
     describe,
     expect,
-    it
+    it,
 } from "@jest/globals";
+
 import app from "../../src/app";
+
+import { Booking } from "../../src/models/booking.model";
+import { Event } from "../../src/models/event.model";
 import { User } from "../../src/models/user.model";
+
+// Initialize database indexes before running tests
+beforeAll(async () => {
+  await Promise.all([
+    User.init(),
+    Event.init(),
+    Booking.init(),
+  ]);
+});
+
 const password = "SecurePass123!";
 
 const futureDate = (days = 7) =>

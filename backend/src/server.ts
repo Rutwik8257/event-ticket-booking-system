@@ -1,10 +1,11 @@
-
 import app from "./app";
 import {
   connectDatabase,
   disconnectDatabase,
 } from "./config/database";
 import { env } from "./config/env";
+import { Booking } from "./models/booking.model";
+import { Event } from "./models/event.model";
 import { User } from "./models/user.model";
 
 const startServer = async (): Promise<void> => {
@@ -12,7 +13,11 @@ const startServer = async (): Promise<void> => {
     await connectDatabase();
 
     // Initialize MongoDB indexes before accepting requests
-    await User.init();
+    await Promise.all([
+  User.init(),
+  Event.init(),
+  Booking.init(),
+]);
 
     const server = app.listen(env.PORT, () => {
       console.log(`Server running on port ${env.PORT}`);

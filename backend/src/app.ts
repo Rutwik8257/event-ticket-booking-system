@@ -6,6 +6,7 @@ import { env } from "./config/env";
 import { errorHandler } from "./middleware/error.middleware";
 import { verifyOrigin } from "./middleware/origin.middleware";
 import authRoutes from "./routes/auth.routes";
+import eventRoutes from "./routes/event.routes";
 const app = express();
 
 app.disable("x-powered-by");
@@ -32,7 +33,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/events", eventRoutes);
 app.use(errorHandler);
 
 
