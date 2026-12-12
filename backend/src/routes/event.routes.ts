@@ -1,5 +1,5 @@
 import { Router } from "express";
-
+import { bookTickets } from "../controllers/booking.controller";
 import {
     addSeats,
     createEvent,
@@ -48,5 +48,9 @@ router.post(
   verifyCsrf,
   addSeats
 );
-
+router.post(
+  "/:id/book",
+  verifyCsrf,
+  bookTickets
+);
 export default router;
