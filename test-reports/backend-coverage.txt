@@ -1,0 +1,165 @@
+
+> backend@1.0.0 test:coverage
+> jest --coverage --runInBand
+
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+PASS tests/integration/event.test.ts (68.11 s)
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+(node:7296) [MONGOOSE] Warning: mongoose: the `new` option for `findOneAndUpdate()` and `findOneAndReplace()` is deprecated. Use `returnDocument: 'after'` instead.
+PASS tests/integration/booking.test.ts (48.615 s)
+  ● Console
+
+    console.error
+      Unexpected API error: Error: Simulated booking persistence failure
+          at Object.<anonymous> (C:\Users\rutwik\OneDrive\Desktop\event ticket booking system\backend\tests\integration\booking.test.ts:352:9)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+    [0m [90m 25 |[39m   [90m// Temporary debugging for the test environment[39m
+     [90m 26 |[39m   [36mif[39m (process[33m.[39menv[33m.[39m[33mNODE_ENV[39m [33m===[39m [32m"test"[39m) {
+    [31m[1m>[22m[39m[90m 27 |[39m     console[33m.[39merror([32m"Unexpected API error:"[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 28 |[39m   }
+     [90m 29 |[39m
+     [90m 30 |[39m   res[33m.[39mstatus([35m500[39m)[33m.[39mjson({[0m
+
+      at error (src/middleware/error.middleware.ts:27:13)
+      at Layer.handleError (node_modules/router/lib/layer.js:118:33)
+      at trimPrefix (node_modules/router/index.js:354:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at Immediate.next (node_modules/router/index.js:305:5)
+      at Immediate._onImmediate (node_modules/router/index.js:724:15)
+
+    console.error
+      Unexpected API error: Error: Simulated seat restoration failure
+          at model.<anonymous> (C:\Users\rutwik\OneDrive\Desktop\event ticket booking system\backend\tests\integration\booking.test.ts:667:15)
+          at C:\Users\rutwik\OneDrive\Desktop\event ticket booking system\backend\node_modules\jest-mock\build\index.js:397:39
+          at model.<anonymous> (C:\Users\rutwik\OneDrive\Desktop\event ticket booking system\backend\node_modules\jest-mock\build\index.js:404:13)
+          at model.mockConstructor [as updateOne] (C:\Users\rutwik\OneDrive\Desktop\event ticket booking system\backend\node_modules\jest-mock\build\index.js:148:19)
+          at updateOne (C:\Users\rutwik\OneDrive\Desktop\event ticket booking system\backend\src\services\booking.service.ts:257:38)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at _wrapUserTransaction (C:\Users\rutwik\OneDrive\Desktop\event ticket booking system\backend\node_modules\mongoose\lib\connection.js:764:9)
+          at ClientSession.withTransaction (C:\Users\rutwik\OneDrive\Desktop\event ticket booking system\backend\node_modules\mongodb\src\sessions.ts:781:20)
+          at cancelBooking (C:\Users\rutwik\OneDrive\Desktop\event ticket booking system\backend\src\controllers\booking.controller.ts:99:21)
+
+    [0m [90m 25 |[39m   [90m// Temporary debugging for the test environment[39m
+     [90m 26 |[39m   [36mif[39m (process[33m.[39menv[33m.[39m[33mNODE_ENV[39m [33m===[39m [32m"test"[39m) {
+    [31m[1m>[22m[39m[90m 27 |[39m     console[33m.[39merror([32m"Unexpected API error:"[39m[33m,[39m error)[33m;[39m
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 28 |[39m   }
+     [90m 29 |[39m
+     [90m 30 |[39m   res[33m.[39mstatus([35m500[39m)[33m.[39mjson({[0m
+
+      at error (src/middleware/error.middleware.ts:27:13)
+      at Layer.handleError (node_modules/router/lib/layer.js:118:33)
+      at trimPrefix (node_modules/router/index.js:354:13)
+      at node_modules/router/index.js:311:9
+      at processParams (node_modules/router/index.js:619:12)
+      at Immediate.next (node_modules/router/index.js:305:5)
+      at Immediate._onImmediate (node_modules/router/index.js:724:15)
+
+PASS tests/integration/auth.test.ts (28.025 s)
+  ● Console
+
+    console.log
+      STATUS: 201
+
+      at Object.<anonymous> (tests/integration/auth.test.ts:37:13)
+
+    console.log
+      BODY: {
+        success: true,
+        message: 'User registered successfully',
+        data: {
+          id: '6b1d5087608d7cc0e56a5240',
+          name: 'Test User',
+          email: 'test@example.com',
+          role: 'user'
+        }
+      }
+
+      at Object.<anonymous> (tests/integration/auth.test.ts:38:13)
+
+PASS tests/integration/security.test.ts (9.749 s)
+PASS tests/integration/admin.test.ts (5.352 s)
+--------------------------|---------|----------|---------|---------|-------------------
+File                      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------------|---------|----------|---------|---------|-------------------
+All files                 |   93.53 |    71.56 |   97.01 |   93.03 |                   
+ src                      |   95.83 |      100 |       0 |   95.83 |                   
+  app.ts                  |   95.83 |      100 |       0 |   95.83 | 30                
+ src/config               |   63.63 |        0 |       0 |   63.63 |                   
+  env.ts                  |   63.63 |        0 |       0 |   63.63 | 5,28-32           
+ src/controllers          |   91.05 |    22.22 |     100 |    89.9 |                   
+  auth.controller.ts      |   90.47 |       50 |     100 |   89.18 | 85-93,125-133     
+  booking.controller.ts   |   84.84 |        0 |     100 |   83.33 | 12,29,64,81,92    
+  event.controller.ts     |   95.83 |        0 |     100 |   95.23 | 17,60             
+ src/middleware           |   94.25 |       80 |     100 |   93.75 |                   
+  auth.middleware.ts      |   95.65 |       80 |     100 |   95.45 | 34                
+  csrf.middleware.ts      |     100 |      100 |     100 |     100 |                   
+  error.middleware.ts     |   83.33 |    66.66 |     100 |   81.81 | 11-12             
+  origin.middleware.ts    |     100 |      100 |     100 |     100 |                   
+  rateLimit.middleware.ts |     100 |        0 |     100 |     100 | 4                 
+  role.middleware.ts      |   81.81 |       50 |     100 |      80 | 11-19             
+ src/models               |     100 |      100 |     100 |     100 |                   
+  booking.model.ts        |     100 |      100 |     100 |     100 |                   
+  event.model.ts          |     100 |      100 |     100 |     100 |                   
+  user.model.ts           |     100 |      100 |     100 |     100 |                   
+ src/routes               |     100 |       50 |     100 |     100 |                   
+  auth.routes.ts          |     100 |       50 |     100 |     100 | 25                
+  booking.routes.ts       |     100 |      100 |     100 |     100 |                   
+  event.routes.ts         |     100 |      100 |     100 |     100 |                   
+ src/services             |   92.85 |    76.47 |     100 |   92.34 |                   
+  admin.service.ts        |   73.91 |    33.33 |     100 |   72.72 | 47-66             
+  auth.service.ts         |   96.15 |      100 |     100 |   95.83 | 41                
+  booking.service.ts      |   94.54 |    66.66 |     100 |   94.11 | 215,250,283       
+  event.service.ts        |   95.65 |       88 |     100 |   95.34 | 200,222,275,286   
+ src/utils                |   95.91 |       70 |     100 |   95.23 |                   
+  apiError.ts             |     100 |      100 |     100 |     100 |                   
+  cookie.ts               |     100 |      100 |     100 |     100 |                   
+  csrf.ts                 |   94.73 |       75 |     100 |   94.11 | 47                
+  jwt.ts                  |   91.66 |    66.66 |     100 |      90 | 23                
+  user.ts                 |     100 |      100 |     100 |     100 |                   
+  validate.ts             |     100 |    66.66 |     100 |     100 | 14                
+ src/validators           |     100 |      100 |     100 |     100 |                   
+  auth.validator.ts       |     100 |      100 |     100 |     100 |                   
+  booking.validator.ts    |     100 |      100 |     100 |     100 |                   
+  event.validator.ts      |     100 |      100 |     100 |     100 |                   
+--------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 5 passed, 5 total
+Tests:       137 passed, 137 total
+Snapshots:   0 total
+Time:        161.545 s, estimated 162 s
+Ran all test suites.
