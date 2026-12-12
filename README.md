@@ -296,32 +296,39 @@ GitHub Actions is configured to install dependencies, run automated tests, perfo
 
 
 ### Registration
+<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/c3e64517-3837-4aef-b182-0748979d3c3d" />
 
-![Registration](docs/screenshots/register.png)
 
 ### Event Dashboard
 
-![Event Dashboard](docs/screenshots/events-dashboard.png)
+<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/82ff537f-bfa5-44f5-9ca9-2b01cffa80d6" />
+
 
 ### Event Search and Filters
 
-![Event Search](docs/screenshots/event-search.png)
+<img width="1880" height="866" alt="image" src="https://github.com/user-attachments/assets/8cb17c4d-4416-4a69-8824-9c72126abbb5" />
+
 
 ### Ticket Booking
 
-![Ticket Booking](docs/screenshots/ticket-booking.png)
+<img width="1905" height="821" alt="image" src="https://github.com/user-attachments/assets/fa6e1975-7ee5-45af-978d-b12bd3e76e7c" />
+
 
 ### Booking History
 
-![My Bookings](docs/screenshots/my-bookings.png)
+<img width="1917" height="762" alt="image" src="https://github.com/user-attachments/assets/25c0b713-067a-4037-a162-4835e7a1d18e" />
+
 
 ### Administrator Dashboard
 
-![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+<img width="1917" height="866" alt="image" src="https://github.com/user-attachments/assets/82ff537f-bfa5-44f5-9ca9-2b01cffa80d6" />
 
 ### Mobile Interface
 
-![Mobile View](docs/screenshots/mobile-view.png)
+<img width="343" height="752" alt="image" src="https://github.com/user-attachments/assets/cff4d28f-73f4-4a40-8a35-4785e05896a7" />
+<img width="347" height="755" alt="image" src="https://github.com/user-attachments/assets/b909ffd8-eb0b-49d7-b8fa-8614503fa2db" />
+
+
 
 ## Security
 
