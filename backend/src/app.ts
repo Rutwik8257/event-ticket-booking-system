@@ -1,9 +1,9 @@
-
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
 import { env } from "./config/env";
+import authRoutes from "./routes/auth.routes";
 
 const app = express();
 
@@ -28,5 +28,5 @@ app.get("/api/health", (_req, res) => {
     message: "API is running",
   });
 });
-
+app.use("/api/auth", authRoutes);
 export default app;
