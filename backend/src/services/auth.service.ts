@@ -3,8 +3,11 @@ import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
 import { User } from "../models/user.model";
 import { ApiError } from "../utils/apiError";
-import type { RegisterInput } from "../validators/auth.validator";
-
+import { generateToken } from "../utils/jwt";
+import type {
+    LoginInput,
+    RegisterInput,
+} from "../validators/auth.validator";
 const SALT_ROUNDS = 12;
 
 export const registerUser = async (input: RegisterInput) => {
@@ -41,4 +44,43 @@ export const registerUser = async (input: RegisterInput) => {
 
     throw error;
   }
+};
+
+export const loginUser = async (input: LoginInput) => {
+  const user = await User.findOne({
+    email: input.email,
+  }).select("+passwordHash");
+
+  if (!user) {
+    throw new ApiError(
+      401,
+      "INVALID_CREDENTIALS",
+      "Invalid email or password"
+    );
+  }
+
+  const isPasswordValid = await bcrypt.compare(
+    input.password,
+    user.passwordHash
+  );
+
+  if (!isPasswordValid) {
+    throw new ApiError(
+      401,
+      "INVALID_CREDENTIALS",
+      "Invalid email or password"
+    );
+  }
+
+  const token = generateToken(user._id.toString());
+
+  return {
+    token,
+    user: {
+      id: user._id.toString(),
+      name: user.name,
+      email: user.email,
+      role: user.role,
+    },
+  };
 };
