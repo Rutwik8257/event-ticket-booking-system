@@ -1,15 +1,14 @@
 import type {
-    NextFunction,
-    Request,
-    Response,
+  NextFunction,
+  Request,
+  Response,
 } from "express";
-
 import mongoose from "mongoose";
 import { User } from "../models/user.model";
 import { ApiError } from "../utils/apiError";
 import { AUTH_COOKIE_NAME } from "../utils/cookie";
 import { verifyToken } from "../utils/jwt";
-
+import { toPublicUser } from "../utils/user";
 export const authenticate = async (
   req: Request,
   _res: Response,
@@ -52,12 +51,7 @@ export const authenticate = async (
       );
     }
 
-    req.user = {
-      id: user._id.toString(),
-      name: user.name,
-      email: user.email,
-      role: user.role,
-    };
+    req.user = toPublicUser(user);
 
     next();
   } catch (error) {
