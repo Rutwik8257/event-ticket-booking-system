@@ -494,3 +494,88 @@ describe("POST /api/events/:id/add-seats", () => {
     expect(events.body.data[0].seatsAvailable).toBe(150);
   });
 });
+
+describe("Event booking dependency protection", () => {
+  it.each(["confirmed", "cancelled"] as const)(
+    "should prevent deleting an event with a %s booking",
+    async (status) => {
+      const admin = await loginAs("admin");
+      const created = await createEvent(admin);
+
+      expect(created.status).toBe(201);
+
+      const eventId = created.body.data.id;
+
+      await Booking.create({
+        userId: admin.userId,
+        eventId,
+        tickets: 2,
+        unitPrice: 50000,
+        totalPrice: 100000,
+        status,
+        cancelledAt:
+          status === "cancelled" ? new Date() : null,
+      });
+
+      const response = await admin.agent
+        .delete(`/api/events/${eventId}`)
+        .set("X-CSRF-Token", admin.csrfToken);
+
+      expect(response.status).toBe(409);
+      expect(response.body.code).toBe("EVENT_HAS_BOOKINGS");
+
+      expect(await Event.findById(eventId)).not.toBeNull();
+    }
+  );
+
+  it("should prevent rescheduling an event with bookings", async () => {
+    const admin = await loginAs("admin");
+    const created = await createEvent(admin);
+
+    expect(created.status).toBe(201);
+
+    const eventId = created.body.data.id;
+
+    await Booking.create({
+      userId: admin.userId,
+      eventId,
+      tickets: 1,
+      unitPrice: 50000,
+      totalPrice: 50000,
+      status: "confirmed",
+    });
+
+    const response = await admin.agent
+      .put(`/api/events/${eventId}`)
+      .set("X-CSRF-Token", admin.csrfToken)
+      .send({ dateTime: futureDate(30) });
+
+    expect(response.status).toBe(409);
+    expect(response.body.code).toBe("EVENT_HAS_BOOKINGS");
+  });
+
+  it("should reject adding seats to an event that has started", async () => {
+    const admin = await loginAs("admin");
+    const created = await createEvent(admin);
+
+    expect(created.status).toBe(201);
+
+    const eventId = created.body.data.id;
+
+    await Event.findByIdAndUpdate(eventId, {
+      dateTime: new Date("2020-01-01"),
+    });
+
+    const response = await admin.agent
+      .post(`/api/events/${eventId}/add-seats`)
+      .set("X-CSRF-Token", admin.csrfToken)
+      .send({ seats: 50 });
+
+    expect(response.status).toBe(409);
+    expect(response.body.code).toBe("EVENT_ALREADY_STARTED");
+
+    const event = await Event.findById(eventId);
+
+    expect(event?.seatsAvailable).toBe(100);
+  });
+});
